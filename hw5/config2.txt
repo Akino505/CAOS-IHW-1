@@ -1,0 +1,19 @@
+# Аварийный сценарий: мощности хватает только на один насос -> районы остаются без воды -> авария
+ticks 0
+tick_ms 100
+power_limit 30
+loss_prob 0.2
+dup_prob 0.1
+delay_max 2
+stale_limit 8
+fatal_ticks 5
+strategy 1
+
+reservoir  0  100 80 30 80
+reservoir  1  100 80 30 80
+
+pump   0  -1  0  6  30  10
+pump   1  -1  1  6  25  10
+
+district  0  0  9  2  20
+district  1  1  9  2  20
