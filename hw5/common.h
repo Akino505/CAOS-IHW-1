@@ -1,30 +1,40 @@
-/* common.h - общие типы, конфигурация и сетевые помощники для ИДЗ-5 (вариант 48) */
+/* common.h - общие типы, конфигурация и сетевые помощники для ИДЗ-5 (вариант
+ * 48) */
 #ifndef COMMON_H
 #define COMMON_H
 
+#include <arpa/inet.h>
+#include <errno.h>
+#include <math.h>
+#include <netinet/in.h>
+#include <poll.h>
+#include <signal.h>
+#include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <stdarg.h>
-#include <math.h>
-#include <unistd.h>
-#include <errno.h>
-#include <signal.h>
-#include <poll.h>
-#include <time.h>
 #include <sys/socket.h>
-#include <netinet/in.h>
-#include <arpa/inet.h>
+#include <time.h>
+#include <unistd.h>
 
-#define MAX_RES  8
+#define MAX_RES 8
 #define MAX_PUMP 16
 #define MAX_DIST 16
-#define MSG_MAX  512
+#define MSG_MAX 512
 #define SERVER_SILENCE_MS 15000
 
-typedef struct { double vol, init, low, high; } reservoir_cfg;           /* объём, начальный, пороги */
-typedef struct { int from, to; double cap, power, pipe_cap; } pump_cfg;  /* from=-1: внешний источник */
-typedef struct { int res; double base, amp; int period; } district_cfg;  /* потребление: base+amp*sin */
+typedef struct {
+    double vol, init, low, high;
+} reservoir_cfg; /* объём, начальный, пороги */
+typedef struct {
+    int from, to;
+    double cap, power, pipe_cap;
+} pump_cfg; /* from=-1: внешний источник */
+typedef struct {
+    int res;
+    double base, amp;
+    int period;
+} district_cfg; /* потребление: base+amp*sin */
 
 typedef struct {
     int ticks;
@@ -48,14 +58,16 @@ double now_ms(void);
 void say(const char *tag, const char *fmt, ...);
 double rnd01(void);
 
-int  addr_make(struct sockaddr_in *a, const char *ip, int port);
-int  udp_open(const char *bind_ip, int port);
-int  msg_send(int fd, const struct sockaddr_in *to, const char *fmt, ...);
-int  msg_recv(int fd, char *buf, size_t sz, struct sockaddr_in *from);
-int  wait_readable(int fd, int ms);
-int  same_addr(const struct sockaddr_in *a, const struct sockaddr_in *b);
+int addr_make(struct sockaddr_in *a, const char *ip, int port);
+int udp_open(const char *bind_ip, int port);
+int msg_send(int fd, const struct sockaddr_in *to, const char *fmt, ...);
+int msg_recv(int fd, char *buf, size_t sz, struct sockaddr_in *from);
+int wait_readable(int fd, int ms);
+int same_addr(const struct sockaddr_in *a, const struct sockaddr_in *b);
 
-int  client_register(int fd, const struct sockaddr_in *srv, const char *role, int id, long *tick);
-void say_remote(int fd, const struct sockaddr_in *srv, const char *tag, const char *fmt, ...);
+int client_register(int fd, const struct sockaddr_in *srv, const char *role,
+                    int id, long *tick);
+void say_remote(int fd, const struct sockaddr_in *srv, const char *tag,
+                const char *fmt, ...);
 
 #endif
